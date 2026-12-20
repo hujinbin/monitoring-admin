@@ -44,6 +44,7 @@ import { defineComponent, reactive } from 'vue';
 import { IUserLogin } from '../../../interfaces/user';
 import { useRouter } from 'vue-router';
 import { fetchUserLogin } from '../../../services/user';
+import { setAuth } from '../../../utils/auth';
 
 export default defineComponent({
     name: 'LoginForm',
@@ -61,6 +62,7 @@ export default defineComponent({
                 password: value.password,
             });
             if (res.code === 200) {
+                setAuth(res.data.token, res.data);
                 await router.push({
                     name: 'dashboard-index',
                 });

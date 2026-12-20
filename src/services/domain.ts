@@ -1,13 +1,14 @@
 import fetch from '../utils/request';
 
-// 相关字段
-// Id      bigint(20)
-// Domain  string(255)   域名
+export interface DomainItem {
+    Id: number;
+    ApiKey: string;
+    Domain: string;
+}
 
 // 获取域名列表
-// page  页码
 export const getDomainList = () =>
-    fetch<any>({
+    fetch<{ list: DomainItem[]; page: number; total: number }>({
         method: 'GET',
         url: '/domain/list',
     });

@@ -28,6 +28,7 @@ import { useStore } from 'store/index';
 import Breadcrumb from './breadcrumb.vue';
 import { UserOutlined } from '@ant-design/icons-vue';
 import { useRouter } from 'vue-router';
+import { clearAuth } from '@/utils/auth';
 
 interface MenuClickEvent {
   key: string;
@@ -51,6 +52,7 @@ export default defineComponent({
             const key = e.key;
             switch (key) {
                 case 'logOut':
+                    clearAuth();
                     router.push({ name: 'login' });
                     break;
                 default:

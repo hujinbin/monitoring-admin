@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { App } from 'vue';
 import store from 'store/index';
+import { getToken } from '@/utils/auth';
 
 const Layout = () => import('@/layout/index.vue');
 
@@ -176,11 +177,16 @@ router.beforeEach((to, from, next) => {
     if (to.path !== from.path) {
         document.title = `${to.meta.title}`;
     }
+    const isAuthPage = to.path === '/login' || to.path === '/register';
+    if (!isAuthPage && !getToken()) {
+        next({ name: 'login' });
+        return;
+    }
     if (to.path === '/') {
         next({ name: 'dashboard' });
+        return;
     }
-
-    if (to.path === '/login' || to.path === '/register') {
+    if (isAuthPage) {
         next();
     } else if (store.getters.routes.length <= 3) {
         // 防止无限循环，要根据条件停止：通用路由表长度3

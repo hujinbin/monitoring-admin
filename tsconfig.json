@@ -12,6 +12,7 @@
     "baseUrl": "./",
     "paths": {
       "@": ["src/*"],
+      "@/*": ["src/*"],
       "comps/*": ["src/components/*"],
       "apis/*": ["src/apis/*"],
       "views/*": ["src/utils/*"],
